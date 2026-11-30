@@ -1,0 +1,19 @@
+{
+  "rows": {
+    "customers.csv": 20000,
+    "subscriptions.csv": 20000,
+    "benefit_usage.csv": 20000,
+    "benefit_usage_distribution.csv": 510
+  },
+  "plan_distribution": {
+    "BASIC": 7000,
+    "PREMIUM": 7000,
+    "ULTRA": 6000
+  },
+  "usage_range": [
+    0,
+    50
+  ],
+  "policy_version": "1.1",
+  "random_seed": 20261130
+}

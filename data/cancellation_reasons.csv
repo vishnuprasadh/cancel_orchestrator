@@ -1,0 +1,5 @@
+reason_code,display_name,description,required_context
+UNSATISFIED_SERVICE,Unsatisfied service,Customer is dissatisfied with the service.,customer_comment
+BAD_QUALITY_PRODUCT,Bad quality product,Customer reports a product quality problem.,product_or_order_reference|customer_comment
+DELAYED_SHIPMENT,Delayed shipment,Customer reports a delayed shipment.,shipment_reference|customer_comment
+TECHNICAL_ISSUE,Technical issue,Customer reports a technical issue with a subscription benefit.,affected_benefit|customer_comment

@@ -1,0 +1,14 @@
+# Merge these lines/targets into your existing Makefile; do not replace unrelated targets.
+ENV ?= local
+
+.PHONY: validate-data seed-data reset-data
+
+validate-data:
+	python -m scripts.seed_data --env $(ENV) --validate-only
+
+seed-data:
+	python -m scripts.seed_data --env $(ENV)
+
+# The script rejects --reset for ENV=aws.
+reset-data:
+	python -m scripts.seed_data --env local --reset

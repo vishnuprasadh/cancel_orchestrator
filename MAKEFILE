@@ -1,0 +1,44 @@
+
+.PHONY: help setup-local seed-data run-local test docker-up docker-down reset-data validate-env
+
+# Default environment
+ENV ?= local
+
+help:
+	@echo "Available commands:"
+	@echo "  make setup-local  - Prepare local environment"
+	@echo "  make seed-data ENV=local - Load data into local DynamoDB"
+	@echo "  make seed-data ENV=aws   - Load data into AWS DynamoDB"
+	@echo "  make run-local    - Start the API locally"
+	@echo "  make test         - Run tests"
+	@echo "  make docker-up    - Start local dependencies"
+	@echo "  make docker-down  - Stop local dependencies"
+	@echo "  make reset-data ENV=local - Reset local sample data"
+
+validate-env:
+	@case "$(ENV)" in \
+		local|aws) ;; \
+		*) echo "Invalid ENV=$(ENV). Use local or aws."; exit 1;; \
+	esac
+
+setup-local:
+	python -m pip install --upgrade pip
+	python -m pip install -r requirements.txt
+
+seed-data: validate-env
+	python -m scripts.seed_data --env "$(ENV)"
+
+run-local:
+	python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+test:
+	python -m pytest -v
+
+docker-up:
+	docker compose up -d
+
+docker-down:
+	docker compose down
+
+reset-data: validate-env
+	python -m scripts.seed_data --env "$(ENV)" --reset

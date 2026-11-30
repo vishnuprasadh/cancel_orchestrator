@@ -1,0 +1,24 @@
+{
+  "dataset_name": "cancel_orchestrator_demo",
+  "dataset_version": "1.2",
+  "random_seed": 20261130,
+  "synthetic_data_only": true,
+  "customer_count": 20000,
+  "subscription_count": 20000,
+  "benefit_usage_count": 20000,
+  "plan_distribution": {
+    "BASIC": 7000,
+    "PREMIUM": 7000,
+    "ULTRA": 6000
+  },
+  "benefit_usage_range_inclusive": [
+    0,
+    50
+  ],
+  "benefit_usage_distribution": "Stratified balanced distribution: each applicable benefit/plan combination has count values 0..50 represented as evenly as possible; rows shuffled with fixed seed.",
+  "not_applicable_value_in_csv": "blank",
+  "meaning_of_zero": "Benefit is available in plan and has not been used.",
+  "policy_version": "1.1",
+  "health_usage_exactly_2": "MANUAL_REVIEW because source policy does not specify this boundary.",
+  "id_pattern": "C00001 through C20000"
+}

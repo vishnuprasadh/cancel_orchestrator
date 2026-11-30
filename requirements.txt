@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+boto3
+pydantic
+pydantic-settings
+python-dotenv
+strawberry-graphql[fastapi]
+langchain
+langchain-aws
+langgraph
+mcp
+langfuse
+pytest
+httpx
