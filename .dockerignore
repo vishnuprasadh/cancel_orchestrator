@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.DS_Store
+.env
+.env.*
+node_modules/
+data/
+tests/
+docs/
