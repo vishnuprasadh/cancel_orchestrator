@@ -1,0 +1,9 @@
+# Merge these targets into your existing Makefile.
+# Do not replace targets that are already in use.
+.PHONY: run-api test-api
+
+run-api:
+	APP_ENV=local python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+test-api:
+	python -m pytest -q tests/test_api.py

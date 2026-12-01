@@ -145,8 +145,16 @@ def validate_dataset() -> dict[str, Any]:
         raise ValueError(f"Cancellation reason codes mismatch: {actual_reason_codes}")
     if policy.get("version") != "1.1":
         raise ValueError("Expected updated refund policy version 1.1")
-    if policy.get("benefit_rules", {}).get("health", {}).get("manual_review_exact_usage") != [2]:
-        raise ValueError("Health usage of exactly 2 must be marked for manual review")
+   
+   
+    health_rule = policy.get("benefit_rules", {}).get("health", {})
+
+    if (health_rule.get("no_refund_if_usage_gt") != 2
+    or health_rule.get("partial_refund_min_inclusive") != 1
+    or health_rule.get("partial_refund_max_inclusive") != 2
+    or health_rule.get("manual_review_exact_usage")):
+        raise ValueError("Health refund thresholds do not match policy v1.2")
+   
     return {
         "customers": len(customers),
         "subscriptions": len(subscriptions),
@@ -157,7 +165,7 @@ def validate_dataset() -> dict[str, Any]:
         "zero_usage_with_other_benefit_used": zero_with_other,
         "policy_id": policy["policy_id"],
         "policy_version": policy["version"],
-        "health_usage_2": "MANUAL_REVIEW",
+        "health_usage_2": "PARTIAL_REFUND_50_PERCENT",
     }
 
 

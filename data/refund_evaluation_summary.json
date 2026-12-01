@@ -1,0 +1,34 @@
+{
+  "customers_evaluated": 20000,
+  "decision_counts": {
+    "NO_REFUND": 19448,
+    "PARTIAL_REFUND": 413,
+    "FULL_REFUND": 138,
+    "MANUAL_REVIEW": 1
+  },
+  "decision_counts_by_plan": {
+    "BASIC": {
+      "NO_REFUND": 6450,
+      "PARTIAL_REFUND": 412,
+      "FULL_REFUND": 138
+    },
+    "PREMIUM": {
+      "NO_REFUND": 6998,
+      "PARTIAL_REFUND": 1,
+      "MANUAL_REVIEW": 1
+    },
+    "ULTRA": {
+      "NO_REFUND": 6000
+    }
+  },
+  "sum_of_calculated_refund_amounts_inr": 172500.0,
+  "manual_review_examples": {
+    "customer_id": "C13375",
+    "plan_id": "PREMIUM",
+    "refund_percentage": null,
+    "refund_amount_inr": null,
+    "reason_code": "UNSATISFIED_SERVICE"
+  },
+  "policy_version": "1.1",
+  "note": "Refund sum is a simulated liability across this synthetic sample, not an actual payment instruction."
+}

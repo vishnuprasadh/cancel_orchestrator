@@ -1,0 +1,11 @@
+# Merge these targets into your existing Makefile; do not replace other targets.
+.PHONY: test-refund evaluate-customer evaluate-dataset
+
+test-refund:
+	python -m pytest -q tests/test_refund_engine.py
+
+evaluate-customer:
+	python -m scripts.evaluate_customer $(CUSTOMER_ID)
+
+evaluate-dataset:
+	python -m scripts.evaluate_dataset

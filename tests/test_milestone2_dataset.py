@@ -22,13 +22,16 @@ def test_non_applicable_benefits_are_omitted_from_dynamodb_usage_map():
         assert set(item["usage_counts"]) == expected[plans_by_customer[item["customer_id"]]]
 
 
-def test_updated_health_policy_marks_two_for_manual_review():
+def test_updated_health_policy_marks_two_for_partial_refund():
     from scripts.seed_data import read_json
-    policy = read_json("refund_policy.json")
-    assert policy["benefit_rules"]["health"]["no_refund_if_usage_gt"] == 2
-    assert policy["benefit_rules"]["health"]["partial_refund_max_inclusive"] == 1
-    assert policy["benefit_rules"]["health"]["manual_review_exact_usage"] == [2]
 
+    policy = read_json("refund_policy.json")
+    health = policy["benefit_rules"]["health"]
+
+    assert health["no_refund_if_usage_gt"] == 2
+    assert health["partial_refund_min_inclusive"] == 1
+    assert health["partial_refund_max_inclusive"] == 2
+    assert "manual_review_exact_usage" not in health
 
 
 def test_each_applicable_plan_benefit_has_full_zero_to_fifty_spread():
@@ -60,3 +63,4 @@ def test_each_applicable_plan_benefit_has_full_zero_to_fifty_spread():
                 if subs[r["customer_id"]] == plan
             }
             assert values == set(range(51))
+

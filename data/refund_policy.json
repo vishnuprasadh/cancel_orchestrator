@@ -22,12 +22,8 @@
     "health": {
       "no_refund_if_usage_gt": 2,
       "partial_refund_min_inclusive": 1,
-      "partial_refund_max_inclusive": 1,
-      "manual_review_exact_usage": [
-        2
-      ],
-      "note": "The source wording says partial when usage is less than 2 and no refund when usage is greater than 2. Exactly 2 is not covered."
-    },
+      "partial_refund_max_inclusive": 2
+  },
     "video": {
       "no_refund_if_usage_gt": 1,
       "partial_refund_min_inclusive": 1,
@@ -50,12 +46,11 @@
     }
   },
   "decision_precedence": [
-    "Evaluate only benefits included in the customer's plan.",
-    "If any configured benefit exceeds its no-refund threshold, refund percentage is 0.",
-    "Otherwise, if any applicable benefit has an explicitly unresolved policy value (Health usage exactly 2), return MANUAL_REVIEW; do not invent a refund percentage.",
-    "Otherwise, if any applicable benefit is in a partial-refund range, refund percentage is 50.",
-    "If every applicable benefit has usage 0, refund percentage is 100."
-  ],
+  "Evaluate only benefits included in the customer's plan.",
+  "If any applicable benefit exceeds its no-refund threshold, refund percentage is 0.",
+  "Otherwise, if any applicable benefit is within its partial-refund range, refund percentage is 50.",
+  "If every applicable benefit has usage 0, refund percentage is 100."
+] ,
   "plans": {
     "BASIC": {
       "annual_price_inr": 500,
